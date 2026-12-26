@@ -1,0 +1,20 @@
+{
+  "first": {
+    "status": "ok",
+    "version": "1.0.0"
+  },
+  "second": {
+    "status": "ok",
+    "version": "1.1.0"
+  },
+  "corrupted_release_rejected": true,
+  "active_after_rejection": {
+    "status": "ok",
+    "version": "1.1.0"
+  },
+  "rollback": {
+    "status": "ok",
+    "version": "1.0.0"
+  },
+  "scope": "local tested build and deployment pointer; no remote service or GitHub Actions run"
+}

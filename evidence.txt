@@ -1,0 +1,139 @@
+Local test transcript. test_fail_guard deliberately starts a failing nested test to verify the build gate. Overall suite: 9 tests passed.
+
+test_bad_version (test_pipeline.Tests.test_bad_version) ... ok
+test_corrupt_preserves_current (test_pipeline.Tests.test_corrupt_preserves_current) ... test_custom_version (test_service.ServiceTests.test_custom_version) ... ok
+test_status (test_service.ServiceTests.test_status) ... ok
+test_version (test_service.ServiceTests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+test_custom_version (test_service.ServiceTests.test_custom_version) ... ok
+test_status (test_service.ServiceTests.test_status) ... ok
+test_version (test_service.ServiceTests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+test_custom_version (test_service.ServiceTests.test_custom_version) ... ok
+test_status (test_service.ServiceTests.test_status) ... ok
+test_version (test_service.ServiceTests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+ok
+test_deterministic (test_pipeline.Tests.test_deterministic) ... test_custom_version (test_service.ServiceTests.test_custom_version) ... ok
+test_status (test_service.ServiceTests.test_status) ... ok
+test_version (test_service.ServiceTests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+test_custom_version (test_service.ServiceTests.test_custom_version) ... ok
+test_status (test_service.ServiceTests.test_status) ... ok
+test_version (test_service.ServiceTests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+ok
+test_fail_guard (test_pipeline.Tests.test_fail_guard) ... test_bad (test_service.F.test_bad) ... FAIL
+
+======================================================================
+FAIL: test_bad (test_service.F.test_bad)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp4nh_eq5l/src/test_service.py", line 3, in test_bad
+    def test_bad(self): self.fail('intentional')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: intentional
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
+ok
+test_no_overwrite (test_pipeline.Tests.test_no_overwrite) ... test_custom_version (test_service.ServiceTests.test_custom_version) ... ok
+test_status (test_service.ServiceTests.test_status) ... ok
+test_version (test_service.ServiceTests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+test_custom_version (test_service.ServiceTests.test_custom_version) ... ok
+test_status (test_service.ServiceTests.test_status) ... ok
+test_version (test_service.ServiceTests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+ok
+test_package_and_deploy (test_pipeline.Tests.test_package_and_deploy) ... test_custom_version (test_service.ServiceTests.test_custom_version) ... ok
+test_status (test_service.ServiceTests.test_status) ... ok
+test_version (test_service.ServiceTests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+ok
+test_custom_version (test_service.ServiceTests.test_custom_version) ... ok
+test_status (test_service.ServiceTests.test_status) ... ok
+test_version (test_service.ServiceTests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.037s
+
+OK
+test_custom_version (test_service.ServiceTests.test_custom_version) ... ok
+test_status (test_service.ServiceTests.test_status) ... ok
+test_version (test_service.ServiceTests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+test_custom_version (test_service.ServiceTests.test_custom_version) ... ok
+test_status (test_service.ServiceTests.test_status) ... ok
+test_version (test_service.ServiceTests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+test_custom_version (test_service.ServiceTests.test_custom_version) ... ok
+test_status (test_service.ServiceTests.test_status) ... ok
+test_version (test_service.ServiceTests.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+{
+  "first": {
+    "status": "ok",
+    "version": "1.0.0"
+  },
+  "second": {
+    "status": "ok",
+    "version": "1.1.0"
+  },
+  "corrupted_release_rejected": true,
+  "active_after_rejection": {
+    "status": "ok",
+    "version": "1.1.0"
+  },
+  "rollback": {
+    "status": "ok",
+    "version": "1.0.0"
+  },
+  "scope": "local tested build and deployment pointer; no remote service or GitHub Actions run"
+}
